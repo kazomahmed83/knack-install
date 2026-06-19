@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Install Knack</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0; min-height: 100vh;
+         display: grid; place-items: center; background: #0f1419; color: #f2f4f7; }
+  .card { width: min(92vw, 420px); padding: 28px; text-align: center; }
+  h1 { font-size: 1.4rem; margin: 0 0 6px; }
+  p { color: #9aa4b2; margin: 6px 0 20px; }
+  .code { font-size: 1.6rem; letter-spacing: 3px; font-weight: 700; background: #1b222c;
+          border-radius: 12px; padding: 14px; margin: 16px 0; user-select: all; }
+  a.btn { display: block; padding: 16px; border-radius: 14px; background: #4f7cff; color: #fff;
+          text-decoration: none; font-weight: 600; margin: 10px 0; }
+  a.alt { background: #1b222c; color: #f2f4f7; }
+  small { color: #6b7280; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>You're invited to Knack</h1>
+    <p>Install the app, then enter this code to join your family.</p>
+    <div class="code" id="code">—</div>
+    <a class="btn" id="primary" href="#">Install Knack</a>
+    <a class="btn alt" id="secondary" href="#" hidden>Other platform</a>
+    <p><small>After installing, open Knack — the code is copied for you.</small></p>
+  </div>
+<script>
+  var IOS = 'https://testflight.apple.com/join/VMW2XRXW';
+  var ANDROID = 'https://github.com/kazomahmed83/knack-install/releases/latest/download/knack.apk';
+  var params = new URLSearchParams(location.search);
+  var code = (params.get('code') || '').toUpperCase();
+  if (code) {
+    document.getElementById('code').textContent = code;
+    try { navigator.clipboard && navigator.clipboard.writeText(code); } catch (e) {}
+  }
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var primary = document.getElementById('primary');
+  var secondary = document.getElementById('secondary');
+  if (isAndroid) {
+    primary.textContent = 'Download for Android'; primary.href = ANDROID;
+    secondary.textContent = 'I have an iPhone'; secondary.href = IOS; secondary.hidden = false;
+  } else {
+    primary.textContent = 'Install on iPhone (TestFlight)'; primary.href = IOS;
+    secondary.textContent = 'I have Android'; secondary.href = ANDROID; secondary.hidden = false;
+  }
+</script>
+</body>
+</html>
